@@ -620,3 +620,87 @@ h3+.ticks{margin-top:14px}
 .gl-rows b{display:block;font:700 1rem/1.25 var(--f-head);color:var(--navy)}
 @media(max-width:900px){.intro-aside{margin-top:var(--s5)}.glance{max-width:460px}}
 @media(max-width:400px){.gl-card{padding:22px}.gl-bar span{font-size:.72rem}}
+
+/* =================== v9: creative details across the site =================== */
+/* layered photo: a soft pastel card tilted behind the photo */
+.layered{position:relative;--c:var(--sun)}
+.layered::before{content:"";position:absolute;inset:16px -14px -14px 16px;border-radius:20px;background:color-mix(in srgb,var(--c) 28%,#fff);transform:rotate(2deg);z-index:0}
+.layered>*{position:relative;z-index:1}
+.intro .layered{--c:var(--pastel-blue)}
+.intro .layered::before{background:var(--pastel-blue)}
+@media(max-width:640px){.layered::before{inset:10px -8px -8px 10px}}
+
+/* principles with icons */
+.principles li::before{display:none}
+.pr-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,#fff);margin-bottom:12px}
+.pr-ic .ic{width:22px;height:22px}
+.principles li{border-top-color:color-mix(in srgb,var(--c) 40%,#fff)}
+
+/* five areas */
+.area{grid-template-columns:72px 3fr 5fr 4fr}
+.area-ic{position:relative;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.area-ic .ic{width:26px;height:26px}
+.area-ic i{position:absolute;right:-8px;top:-8px;font:700 .66rem/1 var(--f-body);font-style:normal;background:var(--white);color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff);border-radius:99px;padding:4px 6px}
+.area h3::before{display:none}
+.mat-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mat-chips span{font-size:.82rem;font-weight:600;color:var(--navy);padding:4px 10px;border-radius:99px;background:var(--white);border:1px solid color-mix(in srgb,var(--c) 35%,#fff)}
+@media(max-width:1024px){.area{grid-template-columns:56px 1fr}}
+
+/* steps with icons */
+.steps-list li:has(.st-ic)::before{display:none}
+.steps-list li{grid-template-columns:52px 1fr}
+.st-ic{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 40%,#fff)}
+.st-ic .ic{width:20px;height:20px}
+
+/* programme photo sticker */
+.p-sticker{position:absolute;z-index:2;left:-14px;bottom:28px;background:var(--white);border-radius:12px;padding:10px 16px;box-shadow:0 14px 28px -14px rgba(29,42,77,.35);font-size:.85rem;font-weight:600;color:var(--grey);border-left:5px solid var(--c)}
+.p-sticker b{display:block;font:700 1.1rem/1.2 var(--f-head);color:var(--navy)}
+.programme .layered{--c:var(--c)}
+@media(max-width:640px){.p-sticker{left:10px;bottom:16px}}
+
+/* home team award sticker */
+.award-sticker{position:absolute;z-index:2;right:-16px;bottom:-18px;display:flex;align-items:center;gap:12px;background:var(--white);border-radius:14px;padding:12px 16px;box-shadow:0 16px 30px -16px rgba(29,42,77,.4);overflow:hidden}
+.award-sticker::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--rainbow)}
+.award-sticker>.ic{width:40px;height:40px;padding:9px;border-radius:50%;background:#FFF3D6;color:#B07A06}
+.award-sticker b{display:block;font:700 1rem/1.2 var(--f-head);color:var(--navy)}
+.award-sticker span span,.award-sticker span{font-size:.82rem;color:var(--grey);font-weight:600}
+@media(max-width:640px){.award-sticker{right:8px;bottom:-22px}}
+
+/* about: promise quote and layered founder portraits */
+.promise{margin:var(--s5) 0 0;padding:24px;border-radius:var(--r-card);background:var(--cream);position:relative}
+.promise .ic{width:30px;height:30px;color:var(--coral);fill:color-mix(in srgb,var(--coral) 20%,#fff)}
+.promise p{font:600 1.25rem/1.4 var(--f-head);color:var(--navy);margin-top:10px}
+.promise cite{display:block;margin-top:10px;font-style:normal;font-size:.85rem;font-weight:700;color:var(--coral-dark)}
+.founder{grid-template-columns:200px 1fr;gap:var(--s5)}
+.f-photo{position:relative}
+.f-photo::before{content:"";position:absolute;inset:12px -10px -10px 12px;border-radius:18px;background:color-mix(in srgb,var(--c) 30%,#fff);transform:rotate(3deg)}
+.f-photo .media{position:relative;z-index:1}
+@media(max-width:480px){.founder{grid-template-columns:130px 1fr;gap:var(--s4)}}
+
+/* research emblem */
+.study{position:relative;overflow:hidden}
+.study::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.study-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);margin-bottom:16px}
+
+/* parents: document cards and hours icons */
+.doc-cards{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:var(--s3)}
+.doc-cards li{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:var(--r-card);background:var(--off-white);border:1px solid var(--beige);font-weight:600;color:var(--navy);line-height:1.4}
+.doc-cards .ic{flex:none;width:36px;height:36px;padding:8px;border-radius:10px;background:var(--white);color:var(--coral)}
+@media(max-width:560px){.doc-cards{grid-template-columns:1fr}}
+.th-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--sand);color:var(--blue);margin-right:10px;vertical-align:middle}
+.th-ic .ic{width:16px;height:16px}
+
+/* contact: icon tiles and form accent */
+.contact-list li{grid-template-columns:44px 1fr;align-items:center}
+.contact-list .ic{width:40px;height:40px;padding:10px;border-radius:12px;background:#FDEDE9;margin:0}
+.form-panel{position:relative;overflow:hidden;background:var(--white);border:1px solid var(--beige);box-shadow:0 20px 40px -26px rgba(29,42,77,.35)}
+.form-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--rainbow)}
+
+/* careers: role cards */
+.role-cards{list-style:none;display:grid;gap:12px;margin-top:16px}
+.role-cards li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-card);border:1px solid var(--beige);background:var(--white)}
+.role-cards b{font:700 1.02rem/1.2 var(--f-head);color:var(--navy)}
+
+/* section eyebrows: a small rainbow mark */
+.eyebrow::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;background:var(--rainbow);margin-right:10px;vertical-align:middle;transform:translateY(-1px)}
+.closing .eyebrow::before,.gl-title::before{display:none}
