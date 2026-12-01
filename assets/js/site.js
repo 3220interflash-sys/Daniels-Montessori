@@ -14,6 +14,7 @@ if (menuBtn && nav) {
     const open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open);
   });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.focus(); } });
 }
 

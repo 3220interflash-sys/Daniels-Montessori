@@ -455,3 +455,29 @@ details p{padding-bottom:18px;color:var(--slate)}
 h3+.ticks{margin-top:14px}
 .todo{white-space:normal}
 @media(max-width:900px){.feature .f4{grid-column:1/-1!important}.feature .f4 .media{aspect-ratio:16/9}}
+
+/* ---------- mobile refinements ---------- */
+@media(max-width:1060px){
+  .nav .m-only .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;color:#fff;border-bottom:0}
+  .menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-close{display:none}
+}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+@media(max-width:900px){
+  .mosaic .m4{grid-column:1/-1!important}.mosaic .m4 .media{aspect-ratio:16/9}
+  .split>.btns{justify-content:flex-start!important}
+}
+/* phone action bar replaces the floating WhatsApp button */
+.m-bar{display:none}
+@media(max-width:760px){
+  .wa-float{display:none}
+  .m-bar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;
+    padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    background:rgba(255,255,255,.97);border-top:1px solid var(--beige);box-shadow:0 -8px 20px -12px rgba(29,42,77,.25)}
+  .m-bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:var(--r-btn);font-weight:700;font-size:.92rem;text-decoration:none;color:var(--navy);border:1.5px solid var(--beige);background:var(--white)}
+  .m-bar a.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+  .m-bar .ic{width:18px;height:18px}
+  .site-footer{padding-bottom:calc(var(--s5) + 76px)}
+  .nav.open~*{}
+  .eyebrow{font-size:.8rem}
+}
