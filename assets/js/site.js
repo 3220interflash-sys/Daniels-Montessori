@@ -98,3 +98,22 @@ document.querySelectorAll('form[data-send]').forEach(f => f.addEventListener('su
   const a = Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener' });
   document.body.appendChild(a); a.click(); a.remove();
 }));
+
+/* Parents: gently rotate family photos */
+document.querySelectorAll('[data-fader]').forEach(box => {
+  const slides = [...box.querySelectorAll('.fade')], dots = box.querySelector('.fader-dots');
+  slides.forEach(() => dots.appendChild(document.createElement('i')));
+  let i = 0;
+  const show = n => { i = n; slides.forEach((s, k) => s.classList.toggle('on', k === n)); [...dots.children].forEach((d, k) => d.classList.toggle('on', k === n)); };
+  show(0);
+  if (slides.length < 2 || reduce) return;
+  let paused = false;
+  box.addEventListener('mouseenter', () => { paused = true; }); box.addEventListener('mouseleave', () => { paused = false; });
+  setInterval(() => { if (!paused && !document.hidden) show((i + 1) % slides.length); }, 4000);
+});
+
+/* Filmstrip: pause while a finger is on it */
+document.querySelectorAll('.filmstrip').forEach(f => {
+  f.addEventListener('touchstart', () => f.classList.add('paused'), { passive: true });
+  f.addEventListener('touchend', () => setTimeout(() => f.classList.remove('paused'), 2500), { passive: true });
+});
