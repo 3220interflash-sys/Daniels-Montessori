@@ -4,6 +4,9 @@ Website for Daniels AMI Montessori, Moratuwa, Sri Lanka.
 
 **Live site:** https://3220interflash-sys.github.io/Daniels-Montessori/
 
+## Design system
+All design and development work follows [`DESIGN.md`](DESIGN.md): colours, typography, layout, components, photography, motion, accessibility and quality checks.
+
 ## Pages
 | File | Page |
 |---|---|
