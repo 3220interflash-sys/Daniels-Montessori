@@ -117,3 +117,26 @@ document.querySelectorAll('.filmstrip').forEach(f => {
   f.addEventListener('touchstart', () => f.classList.add('paused'), { passive: true });
   f.addEventListener('touchend', () => setTimeout(() => f.classList.remove('paused'), 2500), { passive: true });
 });
+
+/* Phone: swipe rows get progress dots; programme details start collapsed */
+const phone = window.matchMedia('(max-width: 760px)');
+function setupPhone() {
+  if (!phone.matches) return;
+  document.querySelectorAll('.programmes,.principles,.areas,.research,.doc-cards,.founders').forEach(row => {
+    if (row.dataset.dots) return;
+    const items = [...row.children].filter(c => c.offsetParent !== null || c.tagName);
+    if (items.length < 2) return;
+    row.dataset.dots = '1';
+    const dots = document.createElement('div'); dots.className = 'swipe-dots'; dots.setAttribute('aria-hidden', 'true');
+    items.forEach(() => dots.appendChild(document.createElement('i')));
+    row.after(dots);
+    const update = () => {
+      const i = Math.round(row.scrollLeft / (items[0].getBoundingClientRect().width + 14));
+      [...dots.children].forEach((d, k) => d.classList.toggle('on', k === Math.min(i, items.length - 1)));
+    };
+    row.addEventListener('scroll', update, { passive: true }); update();
+  });
+  document.querySelectorAll('.m-acc').forEach(d => d.removeAttribute('open'));
+}
+setupPhone();
+document.querySelectorAll('.m-acc summary').forEach(s => s.addEventListener('click', e => { if (!phone.matches) e.preventDefault(); }));
